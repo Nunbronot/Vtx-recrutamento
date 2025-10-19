@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutamento - Guilda VORTEX</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* Azul Marinho */
+            --secondary-color: #000000; /* Preto */
+            --accent-color: #3b82f6; /* Azul mais claro para destaque */
+            --dark-bg: #0a0a1a; /* Fundo escuro */
+            --card-bg: #0f0f23; /* Fundo dos cards */
+            --text-color: #e0e0ff; /* Texto claro para contraste */
+            --border-color: #1e3a8a; /* Cor da borda */
+            --success-color: #10b981; /* Verde para confirmações */
+            --warning-color: #f59e0b; /* Amarelo para avisos */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.2) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%233b82f6' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .guild-name {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .guild-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success-color), #047857);
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border-color);
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .whatsapp-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        
+        .whatsapp-link:hover {
+            color: #25D366;
+            border-bottom: 1px solid #25D366;
+            transform: translateY(-2px);
+        }
+        
+        .preview-section {
+            margin-top: 40px;
+            display: none;
+        }
+        
+        .preview-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+        
+        .preview-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .preview-title {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.5rem;
+        }
+        
+        .preview-item {
+            margin-bottom: 15px;
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .preview-label {
+            font-weight: bold;
+            width: 220px;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .preview-value {
+            flex: 1;
+            color: var(--text-color);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+        }
+        
+        .pdf-instructions {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .success-message {
+            display: none;
+            background: var(--success-color);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            animation: fadeIn 0.5s;
+        }
+        
+        .requirements-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid var(--warning-color);
+        }
+        
+        .requirements-title {
+            color: var(--warning-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--warning-color);
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .requirements-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-left: 4px solid var(--warning-color);
+            padding-left: 10px;
+        }
+        
+        .requirements-list {
+            padding-left: 20px;
+        }
+        
+        .requirements-list li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .warning-note {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .guild-name {
+                font-size: 2.2rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .preview-item {
+                flex-direction: column;
+            }
+            
+            .preview-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">VORTEX RECRUITMENT</div>
+            <div class="guild-name">VORTEX</div>
+            <h1>Sistema de Recrutamento</h1>
+            <p>Junte-se à guilda mais competitiva do Free Fire</p>
+        </header>
+        
+        <div class="requirements-card">
+            <h2 class="requirements-title">🌪️ GUILDA VORTEX [VTX] – RECRUTAMENTO ABERTO! 🌪️</h2>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">📜 SOBRE NÓS:</h3>
+                <p>A VORTEX é uma guilda focada em evolução, desempenho e união. Buscamos players ativos, dedicados e com vontade de crescer junto no cenário! 💪</p>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">🧩 REQUISITOS PARA ENTRAR:</h3>
+                <ul class="requirements-list">
+                    <li><strong>Se NÃO tiver troca nick:</strong> – Só entra com <em>LINE completa</em></li>
+                    <li><strong>Se TIVER troca nick:</strong> – Pode entrar <em>sozinho</em>, desde que:
+                        <ul>
+                            <li>Tenha <em>Taxa de abate (K/D) acima de 2.00</em></li>
+                            <li>Passe no <em>teste de recrutamento</em></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">🔥 OBRIGAÇÕES DENTRO DA GUILDA:</h3>
+                <ul class="requirements-list">
+                    <li>✅ Fazer <em>mínimo 100 pontos</em> por guerra de guilda</li>
+                    <li>✅ Ter <em>2.500+ de honra</em></li>
+                    <li>✅ Ser <em>ativo</em> nos eventos da guilda</li>
+                    <li>✅ Estar <em>sempre atento</em> ao grupo de avisos</li>
+                </ul>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">🎯 EVENTOS OFICIAIS VTX:</h3>
+                <ul class="requirements-list">
+                    <li>📅 <em>4V4</em> → Toda <em>Quinta e Sexta – 21H</em></li>
+                    <li>🗺️ <em>X-Treino (Mapa Aberto)</em> → Todo <em>Domingo – 13H</em></li>
+                </ul>
+                <div class="warning-note">
+                    🚫 <strong>Faltas sem justificativa = Remoção automática</strong>
+                </div>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">⚔️ TESTE DE RECRUTAMENTO:</h3>
+                <p>Os avaliadores oficiais da VORTEX analisam:</p>
+                <ul class="requirements-list">
+                    <li>• Mecânica individual 🎯</li>
+                    <li>• Comunicação e postura 🗣️</li>
+                    <li>• Desempenho no 4v4 💥</li>
+                </ul>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">❌ SERÁ REMOVIDO QUEM:</h3>
+                <ul class="requirements-list">
+                    <li>– For <em>inativo</em> nas guerras/eventos</li>
+                    <li>– Não atingir metas mínimas</li>
+                    <li>– Faltar com <em>respeito</em> aos membros</li>
+                    <li>– Usar <em>hack, macro ou qualquer trapaça</em></li>
+                </ul>
+            </div>
+            
+            <div class="requirements-section">
+                <h3 class="section-title">🌀 VALORIZAMOS:</h3>
+                <p>🔥 Atividade | 🔥 Respeito | 🔥 Evolução | 🔥 Desempenho</p>
+                <div class="warning-note">
+                    💬 <strong>Quer fazer parte da VORTEX [VTX]? Mostre seu potencial! ⚡</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdf-instructions">
+            <p><strong>INSTRUÇÕES:</strong> Preencha todos os campos abaixo e clique em "Visualizar PDF" para ver sua aplicação.</p>
+            <p>Depois clique em "Baixar PDF" para salvar o arquivo em seu dispositivo.</p>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-edit"></i> Formulário de Inscrição</h2>
+            <form id="recruitmentForm">
+                <div class="form-group">
+                    <label for="nome"><i class="fas fa-user"></i> Nome:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idade"><i class="fas fa-birthday-cake"></i> Idade:</label>
+                    <input type="number" id="idade" name="idade" min="1" max="100" placeholder="Sua idade" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="estado"><i class="fas fa-map-marker-alt"></i> Estado:</label>
+                    <input type="text" id="estado" name="estado" placeholder="Seu estado" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idJogo"><i class="fas fa-id-card"></i> ID do Jogo:</label>
+                    <input type="text" id="idJogo" name="idJogo" placeholder="Seu ID no Free Fire" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp"><i class="fas fa-phone"></i> WhatsApp:</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="playTime"><i class="fas fa-clock"></i> Joga Free Fire a quanto tempo?</label>
+                    <input type="text" id="playTime" name="playTime" placeholder="Ex: 1 ano, 6 meses" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="platform"><i class="fas fa-desktop"></i> Joga em:</label>
+                    <select id="platform" name="platform" required>
+                        <option value="">Selecione a plataforma</option>
+                        <option value="Mobilador">Mobilador</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Emulador">Emulador</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="accountLevel"><i class="fas fa-trophy"></i> Nível da Conta FF:</label>
+                    <input type="text" id="accountLevel" name="accountLevel" placeholder="Ex: Diamante, Mestre, etc." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="disponibilidade"><i class="fas fa-calendar-check"></i> Você tem disponibilidade para jogar todos os dias?</label>
+                    <select id="disponibilidade" name="disponibilidade" required>
+                        <option value="">Selecione</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                        <option value="Quase todos">Quase todos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horarioJogo"><i class="fas fa-clock"></i> Qual horário você mais joga?</label>
+                    <input type="text" id="horarioJogo" name="horarioJogo" placeholder="Ex: Noite, Tarde, Manhã" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guerraSabado"><i class="fas fa-calendar-day"></i> Você jogará Guerra de guilda todos os sábados?</label>
+                    <select id="guerraSabado" name="guerraSabado" required>
+                        <option value="">Selecione</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                        <option value="Na maioria">Na maioria</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trocaNick"><i class="fas fa-sync-alt"></i> Você tem troca nick?</label>
+                    <select id="trocaNick" name="trocaNick" required>
+                        <option value="">Selecione</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duplaDinamica"><i class="fas fa-users"></i> Você tem dupla dinâmica?</label>
+                    <select id="duplaDinamica" name="duplaDinamica" required>
+                        <option value="">Selecione</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="commitment"><i class="fas fa-handshake"></i> Compromisso com a guilda:</label>
+                    <input type="text" id="commitment" name="commitment" placeholder="Descreva seu nível de compromisso" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="schedule"><i class="fas fa-calendar-alt"></i> Quais os dias/horários que você vai estar online?</label>
+                    <textarea id="schedule" name="schedule" rows="4" placeholder="Ex: Segunda a sexta, das 19h às 22h" required></textarea>
+                </div>
+                
+                <div class="btn-container">
+                    <button type="button" class="btn" id="generateBtn"><i class="fas fa-eye"></i> Visualizar PDF</button>
+                    <button type="button" class="btn" id="clearBtn"><i class="fas fa-broom"></i> Limpar Formulário</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> PDF gerado com sucesso! Agora você pode baixá-lo.
+        </div>
+        
+        <div class="preview-section" id="previewSection">
+            <div class="preview-card">
+                <h3 class="preview-title"><i class="fas fa-file-pdf"></i> Pré-visualização do PDF</h3>
+                <div id="previewContent"></div>
+            </div>
+            <div class="btn-container">
+                <button type="button" class="btn btn-success" id="downloadBtn"><i class="fas fa-download"></i> Baixar PDF</button>
+                <button type="button" class="btn" id="backBtn"><i class="fas fa-arrow-left"></i> Voltar ao Formulário</button>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-info">
+                <p><i class="fas fa-code"></i> Criado por: VINYZW</p>
+                <p><i class="fas fa-crown"></i> Dono da guilda: <a href="https://wa.me/553597710310" class="whatsapp-link" target="_blank">GUS</a></p>
+                <p><i class="fas fa-users"></i> Guilda: VORTEX</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            // Coletar dados do formulário
+            const nome = document.getElementById('nome').value;
+            const idade = document.getElementById('idade').value;
+            const estado = document.getElementById('estado').value;
+            const idJogo = document.getElementById('idJogo').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const playTime = document.getElementById('playTime').value;
+            const platform = document.getElementById('platform').value;
+            const accountLevel = document.getElementById('accountLevel').value;
+            const disponibilidade = document.getElementById('disponibilidade').value;
+            const horarioJogo = document.getElementById('horarioJogo').value;
+            const guerraSabado = document.getElementById('guerraSabado').value;
+            const trocaNick = document.getElementById('trocaNick').value;
+            const duplaDinamica = document.getElementById('duplaDinamica').value;
+            const commitment = document.getElementById('commitment').value;
+            const schedule = document.getElementById('schedule').value;
+            
+            // Validar se todos os campos estão preenchidos
+            const requiredFields = [
+                nome, idade, estado, idJogo, whatsapp, playTime, platform, 
+                accountLevel, disponibilidade, horarioJogo, guerraSabado, trocaNick, 
+                duplaDinamica, commitment, schedule
+            ];
+            
+            if (requiredFields.some(field => !field)) {
+                alert('Por favor, preencha todos os campos antes de gerar o PDF.');
+                return;
+            }
+            
+            // Atualizar pré-visualização
+            const previewContent = document.getElementById('previewContent');
+            previewContent.innerHTML = `
+                <div class="preview-item">
+                    <span class="preview-label">Nome:</span>
+                    <span class="preview-value">${nome}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Idade:</span>
+                    <span class="preview-value">${idade}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Estado:</span>
+                    <span class="preview-value">${estado}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">ID do Jogo:</span>
+                    <span class="preview-value">${idJogo}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">WhatsApp:</span>
+                    <span class="preview-value">${whatsapp}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Tempo jogando FF:</span>
+                    <span class="preview-value">${playTime}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Plataforma:</span>
+                    <span class="preview-value">${platform}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Nível da Conta FF:</span>
+                    <span class="preview-value">${accountLevel}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Disponibilidade Diária:</span>
+                    <span class="preview-value">${disponibilidade}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Horário Principal:</span>
+                    <span class="preview-value">${horarioJogo}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Guerra aos Sábados:</span>
+                    <span class="preview-value">${guerraSabado}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Troca Nick:</span>
+                    <span class="preview-value">${trocaNick}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Dupla Dinâmica:</span>
+                    <span class="preview-value">${duplaDinamica}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Compromisso:</span>
+                    <span class="preview-value">${commitment}</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Horários Online:</span>
+                    <span class="preview-value">${schedule}</span>
+                </div>
+            `;
+            
+            // Mostrar seção de pré-visualização
+            document.getElementById('previewSection').style.display = 'block';
+            
+            // Mostrar mensagem de sucesso
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Rolar para a pré-visualização
+            document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            // Coletar dados do formulário
+            const nome = document.getElementById('nome').value;
+            const idade = document.getElementById('idade').value;
+            const estado = document.getElementById('estado').value;
+            const idJogo = document.getElementById('idJogo').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const playTime = document.getElementById('playTime').value;
+            const platform = document.getElementById('platform').value;
+            const accountLevel = document.getElementById('accountLevel').value;
+            const disponibilidade = document.getElementById('disponibilidade').value;
+            const horarioJogo = document.getElementById('horarioJogo').value;
+            const guerraSabado = document.getElementById('guerraSabado').value;
+            const trocaNick = document.getElementById('trocaNick').value;
+            const duplaDinamica = document.getElementById('duplaDinamica').value;
+            const commitment = document.getElementById('commitment').value;
+            const schedule = document.getElementById('schedule').value;
+            
+            // Criar PDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Configurar cores
+            const primaryColor = [30, 58, 138]; // Azul Marinho
+            const secondaryColor = [0, 0, 0]; // Preto
+            const accentColor = [59, 130, 246]; // Azul claro
+            const textColor = [224, 224, 255]; // Texto claro
+            const darkBg = [10, 10, 26]; // Fundo escuro
+            
+            // Adicionar fundo escuro
+            doc.setFillColor(...darkBg);
+            doc.rect(0, 0, 210, 297, 'F');
+            
+            // Adicionar cabeçalho com gradiente
+            doc.setFillColor(...primaryColor);
+            doc.rect(0, 0, 210, 50, 'F');
+            
+            // Adicionar borda ao cabeçalho
+            doc.setDrawColor(...accentColor);
+            doc.setLineWidth(2);
+            doc.rect(5, 5, 200, 40);
+            
+            // Nome da Guilda
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(24);
+            doc.setFont(undefined, 'bold');
+            doc.text('VORTEX', 105, 20, { align: 'center' });
+            
+            // Título do PDF
+            doc.setFontSize(16);
+            doc.text('FORMULÁRIO DE RECRUTAMENTO', 105, 30, { align: 'center' });
+            
+            // Subtítulo
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+            doc.text('GUILDA FREE FIRE - VORTEX', 105, 38, { align: 'center' });
+            
+            // Adicionar informações
+            doc.setTextColor(...textColor);
+            doc.setFontSize(10);
+            let yPosition = 70;
+            
+            // Função para adicionar campo com estilo
+            function addField(label, value, y) {
+                doc.setFillColor(...primaryColor);
+                doc.rect(15, y-5, 180, 8, 'F');
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFont(undefined, 'bold');
+                doc.text(label, 20, y);
+                
+                doc.setTextColor(...textColor);
+                doc.setFont(undefined, 'normal');
+                
+                // Quebrar texto longo em várias linhas
+                const splitValue = doc.splitTextToSize(value, 120);
+                doc.text(splitValue, 80, y);
+                
+                return y + (splitValue.length * 5) + 6;
+            }
+            
+            // Adicionar campos
+            yPosition = addField('Nome:', nome, yPosition);
+            yPosition = addField('Idade:', idade, yPosition);
+            yPosition = addField('Estado:', estado, yPosition);
+            yPosition = addField('ID do Jogo:', idJogo, yPosition);
+            yPosition = addField('WhatsApp:', whatsapp, yPosition);
+            yPosition = addField('Tempo jogando FF:', playTime, yPosition);
+            yPosition = addField('Plataforma:', platform, yPosition);
+            yPosition = addField('Nível da Conta:', accountLevel, yPosition);
+            yPosition = addField('Disponibilidade Diária:', disponibilidade, yPosition);
+            yPosition = addField('Horário Principal:', horarioJogo, yPosition);
+            yPosition = addField('Guerra aos Sábados:', guerraSabado, yPosition);
+            yPosition = addField('Troca Nick:', trocaNick, yPosition);
+            yPosition = addField('Dupla Dinâmica:', duplaDinamica, yPosition);
+            yPosition = addField('Compromisso:', commitment, yPosition);
+            yPosition = addField('Horários Online:', schedule, yPosition);
+            
+            // Adicionar rodapé
+            doc.setFillColor(...secondaryColor);
+            doc.rect(0, yPosition + 10, 210, 27, 'F');
+            
+            // Adicionar borda ao rodapé
+            doc.setDrawColor(...accentColor);
+            doc.setLineWidth(2);
+            doc.rect(5, yPosition + 12, 200, 23);
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.text('Criado por: VINYZW', 20, yPosition + 20);
+            doc.text('Dono da guilda: GUS', 150, yPosition + 20);
+            doc.text('Guilda: VORTEX', 105, yPosition + 25, { align: 'center' });
+            
+            // Adicionar data
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('pt-BR');
+            doc.text(`Data: ${dateStr}`, 105, yPosition + 30, { align: 'center' });
+            
+            // Salvar PDF
+            doc.save(`Recrutamento_VORTEX_${nome}.pdf`);
+        });
+        
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            document.getElementById('recruitmentForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+        });
+        
+        document.getElementById('backBtn').addEventListener('click', function() {
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('recruitmentForm').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
